@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeChat - AI Companion</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+        h2 { color: #ff4757; }
+        button {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover { background-color: #ff6b81; }
+        #status {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>VibeChat AI</h2>
+        <p>ನಿಮ್ಮ ಸ್ವ್ಯಾಗ್ AI ಸ್ನೇಹಿತನೊಂದಿಗೆ ಹ್ಯಾಂಡ್ಸ್-ಫ್ರೀ ಆಗಿ ಮಾತನಾಡಿ!</p>
+        <button onclick="startListening()">ಮೈಕ್ರೋಫೋನ್ ಆನ್ ಮಾಡಿ</button>
+        <div id="status">ಸ್ಥಿತಿ: ನಿರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ...</div>
+    </div>
+
+    <script>
+        function startListening() {
+            const statusDiv = document.getElementById("status");
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            if (!SpeechRecognition) {
+                statusDiv.innerText = "ಕ್ಷಮಿಸಿ, ನಿಮ್ಮ ಬ್ರೌಸರ್ ವಾಯ್ಸ್ ಸಪೋರ್ಟ್ ಮಾಡುವುದಿಲ್ಲ.";
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'kn-IN';
+            recognition.interimResults = false;
+
+            recognition.onstart = function() {
+                statusDiv.innerText = "ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ... Vibe ಮಾಡಿ!";
+            };
+
+            recognition.onresult = function(event) {
+                const speechResult = event.results[0][0].transcript;
+                statusDiv.innerText = "ನೀವು ಹೇಳಿದ್ದು: " + speechResult;
+                speakResponse("ನಾನು ನಿಮ್ಮ ಮಾತು ಕೇಳಿಸಿಕೊಂಡೆ: " + speechResult);
+            };
+
+            recognition.onerror = function(event) {
+                statusDiv.innerText = "ದೋಷ ಸಂಭವಿಸಿದೆ: " + event.error;
+            };
+
+            recognition.start();
+        }
+
+        function speakResponse(text) {
+            const speech = new SpeechSynthesisUtterance(text);
+            speech.lang = 'kn-IN';
+            window.speechSynthesis.speak(speech);
+        }
+    </script>
+
+</body>
+</html>
