@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.VibeChat" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#07031A</item>
+        <item name="android:statusBarColor">#07031A</item>
+        <item name="android:navigationBarColor">#07031A</item>
+    </style>
+</resources>
